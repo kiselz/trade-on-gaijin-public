@@ -1,0 +1,10 @@
+certifi==2024.2.2
+cffi==1.17.1
+charset-normalizer==3.3.2
+cryptography==43.0.1
+idna==3.6
+pycparser==2.22
+PyJWT==2.9.0
+PyYAML==6.0.1
+requests==2.31.0
+urllib3==2.2.1
