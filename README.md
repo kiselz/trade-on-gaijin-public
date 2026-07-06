@@ -38,3 +38,11 @@ python main.py <mode>
 - `items_to_trade.json` — list of item hash names for mode 2
 - `item_names.json` — maps hash names to display names (used automatically if present)
 - `sale_stats.json` — saved after mode 1/2 with profit data per item
+
+## Account worth
+
+```
+python get_current_balance.py
+```
+
+Calculates total account value (cents): wallet balance + money in buy orders + money in sell orders (after fees) + inventory items priced at current lowest ask - 1¢.
