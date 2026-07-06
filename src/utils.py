@@ -40,7 +40,7 @@ def get_local_mins_maxs(values: list):
         'local_maxs': local_maxs
     }
 
-def get_average(values: list):
+def get_average(values: list[tuple[int, int]]):
     # values format: [(price, quantity), ...]
     
     total_price = 0

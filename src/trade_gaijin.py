@@ -22,7 +22,7 @@ class TradeGaijin:
 
     FEE = 0.15
 
-    
+
     def __init__(self):
         config = get_config()
         self.auth_token = config['auth_token']
@@ -60,14 +60,14 @@ class TradeGaijin:
                 kwargs['data'] = {
                     'token': self.auth_token
                 }
-        
+
         while True:
             try:
                 r = self.session.request(**kwargs)
                 return r.json()
             except (requests.exceptions.JSONDecodeError, requests.exceptions.ConnectionError):
                 time.sleep(3)
-    
+
     @staticmethod
     def get_url(base_url: Literal['market', 'wallet'], endpoint: str):
         if base_url == 'market':
@@ -78,7 +78,7 @@ class TradeGaijin:
     @staticmethod
     def generate_transactid():
         return rand_min_max(1000000, 1000000000000000)
-    
+
     @staticmethod
     def get_seller_receive_price(price: int):
         receive_price = price * (1 - TradeGaijin.FEE)
@@ -108,7 +108,7 @@ class TradeGaijin:
 
         r = self.make_request(method='post', url=url, data=data)
         return r['response']
-    
+
     def get_item_sale_stat(self, app_id: int, market_hash_name: str):
         url = TradeGaijin.get_url('market', 'web')
 
@@ -121,7 +121,7 @@ class TradeGaijin:
 
         r = self.make_request(method='post', url=url, data=data)
         return r['response']
-    
+
     def get_balance(self):
         url = TradeGaijin.get_url('wallet', 'GetBalance')
 
@@ -130,12 +130,12 @@ class TradeGaijin:
         }
 
         while True:
-            r = self.make_request(method='get', url=url, 
-                                  headers=additional_header, 
+            r = self.make_request(method='get', url=url,
+                                  headers=additional_header,
                                   put_auth_token_to_body=False)
             if r.get('balance') is not None:
                 return r['balance']
-        
+
             time.sleep(3)
 
     def search_market(self, app_id: int, skip: int, count: int = 26, text: str = ''):
@@ -176,7 +176,7 @@ class TradeGaijin:
         }
         r = self.make_request(method='post', url=url, data=data)
 
-    def relist_buy_order(self, app_id: int, pair_id: int, order_id: int, market_hash_name: str, 
+    def relist_buy_order(self, app_id: int, pair_id: int, order_id: int, market_hash_name: str,
                          new_price: int, new_amount: int):
         self.cancel_order(pair_id, order_id)
         self.create_buy_order(app_id, market_hash_name, new_amount, new_price)
@@ -205,7 +205,7 @@ class TradeGaijin:
         }
         r = self.make_request(method='post', url=url, data=data)
 
-    def relist_sell_order(self, app_id: int, pair_id: int, order_id: int, market_hash_name: int, 
+    def relist_sell_order(self, app_id: int, pair_id: int, order_id: int, market_hash_name: int,
                          new_price: int, new_amount: int):
         self.cancel_order(pair_id, order_id)
 
@@ -213,7 +213,7 @@ class TradeGaijin:
         item_assets = list(filter(lambda entry: entry['market_hash_name'] == market_hash_name, assets))
         item_assets = item_assets[:new_amount]
         for item_asset in item_assets:
-            self.create_sell_order(app_id, item_asset['asset_id'], new_amount, new_price)
+            self.create_sell_order(app_id, item_asset['asset_id'], 1, new_price)
 
     def cancel_order(self, pair_id: int, order_id: int):
         url = TradeGaijin.get_url('market', 'market')
@@ -246,11 +246,11 @@ class TradeGaijin:
         trade_history = self.get_trade_history()[::-1]
 
         market_name_trade_history = list(filter(
-            lambda entry: entry['market'] == market_name and entry['type'] == 'BUY', 
+            lambda entry: entry['market'] == market_name and entry['type'] == 'BUY',
             trade_history))
         if len(market_name_trade_history) == 0:
             return 0
-        
+
         market_name_trade_history_copy = copy.copy(market_name_trade_history)
         count_added = 0
         for index, entry in enumerate(market_name_trade_history):
@@ -297,7 +297,7 @@ class TradeGaijin:
 
         r = self.make_request(method='post', url=url, data=data)
         return r['result']['assets']
-    
+
     def get_asset_class_info(self, app_id: int, class_value: int, class_name: str = '__itemdefid'):
         url = TradeGaijin.get_url('market', 'assetAPI')
 
